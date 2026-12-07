@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   PACKIQ "Aurora Glass" design system
+   Soft aurora mesh background · frosted glass surfaces · ink-glass sidebar ·
+   neumorphic chips. The .glass-app scope restyles every module view without
+   touching their markup.
+   ========================================================================== */
+:root {
+  --ink: #0b1220;
+  --ink-2: #111a2e;
+  --mint: #34d399;
+  --teal: #14b8a6;
+  --cyan: #22d3ee;
+  --lilac: #a78bfa;
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-soft: rgba(255, 255, 255, 0.36);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --hairline: rgba(15, 23, 42, 0.08);
+  --shadow-glass: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 30px -12px rgba(15, 40, 60, 0.18),
+    0 2px 6px -2px rgba(15, 40, 60, 0.06);
+  --background: #eef4f3;
+  --foreground: #0f172a;
+}
+
+html, body { background: var(--background); color: var(--foreground); }
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, .font-display { font-family: Sora, Inter, system-ui, sans-serif; letter-spacing: -0.02em; }
+
+/* ---------- Aurora background ---------- */
+.aurora {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 110% -10%, rgba(167, 139, 250, 0.28), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(34, 211, 238, 0.22), transparent 60%),
+    linear-gradient(160deg, #f3f8f6 0%, #eaf3f1 45%, #eef0fa 100%);
+}
+.aurora::before, .aurora::after, .aurora > span {
+  content: ""; position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.55;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.aurora::before { width: 620px; height: 620px; left: 12%; top: -180px; background: radial-gradient(circle, #6ee7b7, transparent 65%); }
+.aurora::after { width: 560px; height: 560px; right: 4%; bottom: -200px; background: radial-gradient(circle, #c4b5fd, transparent 65%); animation-delay: -9s; }
+.aurora > span { width: 420px; height: 420px; left: 48%; top: 38%; background: radial-gradient(circle, #67e8f9, transparent 65%); opacity: 0.35; animation-delay: -16s; }
+.aurora-grain {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(60px, 40px, 0) scale(1.08); }
+  100% { transform: translate3d(-40px, 70px, 0) scale(0.95); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before, .aurora::after, .aurora > span { animation: none; }
+}
+
+/* ---------- Glass primitives ---------- */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-glass);
+}
+.glass-strong { background: var(--glass-strong); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-glass); }
+.glass-ink {
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.92), rgba(13, 24, 40, 0.88));
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+/* Neumorphic chip — soft raised surface */
+.neu {
+  background: linear-gradient(145deg, #ffffff, #e6eeec);
+  box-shadow: 5px 5px 12px rgba(163, 184, 180, 0.45), -5px -5px 12px rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+.neu-inset { background: #edf3f1; box-shadow: inset 3px 3px 7px rgba(163, 184, 180, 0.45), inset -3px -3px 7px rgba(255, 255, 255, 0.95); }
+.glow-ring { position: relative; }
+.glow-ring::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.9), rgba(34, 211, 238, 0.5), rgba(167, 139, 250, 0.8));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.text-aurora {
+  background: linear-gradient(100deg, #059669 0%, #0891b2 50%, #7c3aed 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.btn-aurora {
+  background: linear-gradient(135deg, #059669, #0d9488 55%, #0891b2);
+  color: #fff; box-shadow: 0 8px 20px -8px rgba(8, 145, 178, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-aurora:hover { filter: brightness(1.06); }
+
+/* ---------- Scoped restyle of all module views ---------- */
+.glass-app main .bg-white,
+.glass-app main .bg-white\/90,
+.glass-app main .bg-white\/80 {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+.glass-app main .rounded-2xl.bg-white,
+.glass-app main .rounded-xl.bg-white,
+.glass-app main .rounded-2xl.border,
+.glass-app main .rounded-xl.border.bg-white {
+  border-color: var(--glass-edge) !important;
+  box-shadow: var(--shadow-glass);
+}
+.glass-app main .bg-slate-50,
+.glass-app main .bg-slate-50\/70,
+.glass-app main .bg-slate-50\/50,
+.glass-app main .bg-slate-100 {
+  background: var(--glass-soft) !important;
+}
+.glass-app main .border-slate-200,
+.glass-app main .border-slate-100,
+.glass-app main .border-slate-300 { border-color: rgba(15, 23, 42, 0.09) !important; }
+.glass-app main .divide-slate-100 > * + *,
+.glass-app main .divide-slate-200 > * + * { border-color: rgba(15, 23, 42, 0.06) !important; }
+.glass-app main thead tr, .glass-app main thead { background: rgba(255, 255, 255, 0.35) !important; }
+.glass-app main tbody tr:hover { background: rgba(255, 255, 255, 0.55) !important; }
+.glass-app main input, .glass-app main select, .glass-app main textarea {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+.glass-app main .bg-emerald-700, .glass-app main .bg-emerald-600 {
+  background-image: linear-gradient(135deg, #059669, #0d9488 60%, #0891b2) !important;
+}
+.glass-app main h1 { font-family: Sora, Inter, sans-serif; letter-spacing: -0.025em; }
+/* Dark feature banners inside views become ink glass */
+.glass-app main .bg-slate-900, .glass-app main .bg-slate-950, .glass-app main .bg-navy-900 {
+  background: linear-gradient(140deg, rgba(11, 18, 32, 0.94), rgba(19, 37, 55, 0.9)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px -20px rgba(8, 47, 73, 0.6);
+}
+
+/* Entrance animation for views */
+.view-enter { animation: viewIn 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Markdown answers in the assistant */
+.md h3 { font-family: Sora, Inter, sans-serif; font-weight: 700; font-size: 0.85rem; margin: 0.1rem 0 0.4rem; color: #0f172a; }
+.md p { margin: 0.25rem 0; }
+.md ul { margin: 0.25rem 0 0.25rem 1rem; list-style: disc; }
+.md li { margin: 0.15rem 0; }
+.md code { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; background: rgba(15, 23, 42, 0.06); padding: 0 4px; border-radius: 4px; }
+.md blockquote { margin-top: 0.5rem; padding-left: 0.5rem; border-left: 2px solid rgba(13, 148, 136, 0.4); color: #64748b; font-size: 0.65rem; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.28); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.45); background-clip: padding-box; }
+.scroll-ink::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); background-clip: padding-box; }
+
+/* Dark aurora for public pages (landing, login, sign-up) */
+.aurora-dark { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.aurora-dark::before, .aurora-dark::after, .aurora-dark > span {
+  content: ""; position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.35;
+  animation: drift 28s ease-in-out infinite alternate;
+}
+.aurora-dark::before { width: 700px; height: 700px; left: -120px; top: -200px; background: radial-gradient(circle, #10b981, transparent 65%); }
+.aurora-dark::after { width: 640px; height: 640px; right: -120px; top: 30%; background: radial-gradient(circle, #8b5cf6, transparent 65%); animation-delay: -10s; }
+.aurora-dark > span { width: 520px; height: 520px; left: 35%; bottom: -220px; background: radial-gradient(circle, #06b6d4, transparent 65%); animation-delay: -18s; }
+.aurora-dark ~ :not(.fixed):not(.absolute) { position: relative; z-index: 1; }
+
+/* Auth inputs on the home page */
+.auth-input {
+  width: 100%; padding: 0.7rem 0.85rem; border-radius: 0.85rem; font-size: 0.875rem; color: #fff;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.auth-input::placeholder { color: rgba(148, 163, 184, 0.7); }
+.auth-input:focus { border-color: rgba(45, 212, 191, 0.6); box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.15); background: rgba(255, 255, 255, 0.08); }
+html { scroll-behavior: smooth; }

@@ -1,0 +1,11 @@
+product_sku,product_name,category,component_name,material_type,weight_g,declared_pcr_percent,supplier_code
+SKU-HC-101,Aura Luxe Premium Shampoo 250ml,Haircare,Bottle Body,Virgin PET,28.5,0,SUP-ECO-01
+SKU-HC-101,Aura Luxe Premium Shampoo 250ml,Haircare,Pump Dispenser,PP + Metal Spring,12.0,0,SUP-LUX-07
+SKU-HC-102,Aura Luxe Restorative Conditioner 250ml,Haircare,Extruded Tube,rHDPE,22.0,50,SUP-ALP-02
+SKU-SK-201,Hydra-Boost Intensive Facial Serum 30ml,Skincare,Glass Dropper Bottle,Glass,48.0,40,SUP-NOR-03
+SKU-SK-201,Hydra-Boost Intensive Facial Serum 30ml,Skincare,Secondary Folding Carton,Paperboard,18.0,0,SUP-GFB-05
+SKU-NEW-901,Revitalizing Marine Eye Cream 15ml,Skincare,Inner Glass Pot,Glass,34.0,30,SUP-NOR-03
+SKU-NEW-901,Revitalizing Marine Eye Cream 15ml,Skincare,Aluminum Screw Lid,Aluminum,6.5,40,SUP-CLO-04
+SKU-NEW-902,Ultra-Hydrating Body Lotion 400ml,Bodycare,rPET Cylindrical Bottle,rPET,35.0,100,SUP-ECO-01
+SKU-NEW-902,Ultra-Hydrating Body Lotion 400ml,Bodycare,Mono-PP Lotion Pump,Virgin PP,14.0,0,SUP-ALP-02
+

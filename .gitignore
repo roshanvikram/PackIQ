@@ -1,0 +1,31 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+env/
+
+# Next.js build outputs & TypeScript cache
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local databases & secrets
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+backend/.packiq_secret
+
+# Local IDE / tool config
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
